@@ -39,14 +39,6 @@ buildscript {
         }
 
         alerting_spi_build = upstream_build
-        if (isSnapshot) {
-            alerting_spi_build += "-SNAPSHOT"
-            opensearch_build += "-SNAPSHOT"
-            upstream_build += "-SNAPSHOT"
-
-            // TODO consider enabling snapshot options once SA commons is published to maven central
-//            sa_commons_version += "-SNAPSHOT"
-        }
         common_utils_version = System.getProperty("common_utils.version", upstream_build)
         kotlin_version = '1.8.21'
 
